@@ -49,6 +49,26 @@
     margin-bottom: clamp(4.5rem, 16vh, 9rem);
   }
 
+  .photo {
+    display: block;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Wide screens: photo sits to the right of the name, line and bio. */
+  @media (min-width: 56rem) {
+    main { max-width: 59rem; }
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 19rem;
+      column-gap: 4rem;
+      align-items: end;
+    }
+    .photo { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
+  }
+
   h1 {
     margin: 0;
     font-size: 1.5rem;
@@ -92,11 +112,14 @@
 
   <img class="logo" src="logo.svg" width="2000" height="361" alt="wilson">
 
-  <h1>Wilson Gardner</h1>
-
-  <p class="line">Embracing technology as a catalyst for human and organizational progress.</p>
-
-  <p class="bio">I started as a software engineer, moved into product management, and grew interested in the decisions behind the technology we build. Today I lead a strategy and AI team in the Office of the CEO at The Nuclear Company. I still enjoy building things.</p>
+  <div class="intro">
+    <img class="photo" src="wilson.jpg" width="714" height="542" alt="Wilson Gardner">
+    <div>
+      <h1>Wilson Gardner</h1>
+      <p class="line">Embracing technology as a catalyst for human and organizational progress.</p>
+      <p class="bio">I started as a software engineer, moved into product management, and grew interested in the decisions behind the technology we build. Today I lead a strategy and AI team in the Office of the CEO at The Nuclear Company. I still enjoy building things.</p>
+    </div>
+  </div>
 
   <ul>
     <li><a href="mailto:hello@wilsongardner.com">Email</a></li>
