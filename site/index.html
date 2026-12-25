@@ -4,13 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilson Gardner</title>
-<meta name="description" content="I help teams turn ambitious ideas into something tangible.">
+<meta name="description" content="Embracing technology as a catalyst for human and organizational progress.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: Inter;
+    src: url("inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
   :root {
     --paper: #ffffff; /* background */
-    --fog:   #e6e8e8; /* placeholder fill */
+    --fog:   #e6e8e8; /* not used yet */
     --moss:  #4f6b5a; /* accent: link underline and focus ring only */
     --tide:  #2f5d73; /* not used yet */
     --ink:   #1c1f1d; /* all text */
@@ -24,7 +32,7 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 1.125rem/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font: 1.125rem/1.6 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
 
   main {
@@ -57,7 +65,6 @@
   }
 
   .bio { margin: 3rem 0 0; }
-  .bio p { margin: 0 0 1.25rem; }
 
   ul {
     margin: 3rem 0 0;
@@ -78,14 +85,6 @@
   }
   a:hover { text-decoration-thickness: 4px; }
   a:focus-visible { outline: 3px solid var(--moss); outline-offset: 4px; }
-
-  /* PLACEHOLDER styling: delete these rules once nothing uses class="todo". */
-  .todo {
-    padding: 0.1em 0.4em;
-    border: 1px dashed var(--ink);
-    background: var(--fog);
-  }
-  li .todo { font-size: 0.875rem; }
 </style>
 </head>
 <body>
@@ -95,19 +94,12 @@
 
   <h1>Wilson Gardner</h1>
 
-  <!-- DRAFT wording, for Wilson to approve -->
-  <p class="line">I help teams turn ambitious ideas into something tangible.</p>
+  <p class="line">Embracing technology as a catalyst for human and organizational progress.</p>
 
-  <!-- DRAFT wording, for Wilson to approve -->
-  <div class="bio">
-    <p>I’ve always been curious about how things work, and how they might work better. I started as a software engineer, then moved into product management.</p>
-    <p>Today I lead a team of strategy and AI professionals in the Office of the CEO at The Nuclear Company. We’re exploring how software, AI and better ways of working can help accelerate the deployment of nuclear energy.</p>
-  </div>
+  <p class="bio">I started as a software engineer, moved into product management, and grew interested in the decisions behind the technology we build. Today I lead a strategy and AI team in the Office of the CEO at The Nuclear Company. I still enjoy building things.</p>
 
-  <!-- PLACEHOLDER: EMAIL
-       Replace href="#" with href="mailto:name@example.com" and delete the <span>. -->
   <ul>
-    <li><a href="#">Email</a> <span class="todo">[address needed]</span></li>
+    <li><a href="mailto:hello@wilsongardner.com">Email</a></li>
     <li><a href="https://www.linkedin.com/in/wilsongardner/">LinkedIn</a></li>
     <li><a href="https://x.com/KentuckyGardner">X</a></li>
   </ul>
