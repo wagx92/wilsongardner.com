@@ -5,7 +5,7 @@ One static page. Everything that gets hosted is in `site/`. There is no build st
 **Preview:** open `site/index.html` in a browser, or run
 `python3 -m http.server 8000 --directory site` and visit http://localhost:8000.
 
-**Still to fill in:** search `site/index.html` for `PLACEHOLDER` (and `class="todo"`).
+**Still to fill in:** search `site/index.html` for `PLACEHOLDER` and `DRAFT`.
 
 **Before going live:** email runs on this domain. Leave the nameservers and the
 MX, SPF, DKIM and DMARC records alone; hosting the page should only need the web
