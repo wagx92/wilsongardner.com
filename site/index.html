@@ -88,20 +88,21 @@
   a:hover { text-decoration-thickness: 4px; }
   a:focus-visible { outline: 3px solid var(--moss); outline-offset: 4px; }
 
-  /* Wide screens: small logo, then one big photo with everything centered under it.
-     The photo's height leaves room for the one-liner without scrolling. */
+  /* Wide screens: logo, photo and text share one column with the same left and right edges.
+     The column narrows on short windows so the one-liner shows without scrolling
+     (714 / 542 is the photo's shape). */
   @media (min-width: 56rem) {
-    main { max-width: 72rem; padding: 2rem 2rem 7rem; text-align: center; }
-    .logo { width: 11rem; margin-bottom: 1.5rem; }
-    .photo {
-      width: auto;
-      height: clamp(20rem, 100vh - 15rem, 41rem);
-      margin: 0 auto 2rem;
+    main {
+      --column: clamp(28rem, (100vh - 15.5rem) * 714 / 542, 44rem);
+      width: var(--column);
+      max-width: none;
+      padding: 2rem 0 7rem;
     }
-    .line { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-    .bio { max-width: 40rem; margin: 2.5rem auto 0; font-size: 1.25rem; text-wrap: balance; }
-    ul { display: flex; justify-content: center; gap: 0.5rem; }
-    a { padding: 0.5rem 1rem; }
+    .logo { width: 11rem; margin-bottom: 1.5rem; }
+    .photo { width: 100%; margin-bottom: 2rem; }
+    .line { font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    .bio { margin-top: 1.75rem; font-size: 1.25rem; text-wrap: pretty; }
+    ul { display: flex; gap: 2.5rem; margin-top: 2.5rem; }
   }
 </style>
 </head>
