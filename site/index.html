@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson Gardner</title>
+<!-- PLACEHOLDER: once the one-line description is written, add it here too:
+<meta name="description" content="...">
+-->
+<style>
+  /* PLACEHOLDER: the palette names are Wilson's; these hex values are stand-ins. */
+  :root {
+    --paper: #ffffff; /* background */
+    --fog:   #eef0ee; /* placeholder fill */
+    --moss:  #5b7045; /* accent: link underline and focus ring only */
+    --tide:  #3f6a78; /* not used yet */
+    --ink:   #111111; /* all text */
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.125rem/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  main {
+    max-width: 39rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 12vh, 8rem) 1.5rem 6rem;
+  }
+
+  .logo {
+    display: block;
+    width: 13rem;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: clamp(4.5rem, 16vh, 9rem);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 10vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .line {
+    margin: 1rem 0 0;
+    font-size: 1.375rem;
+    line-height: 1.4;
+  }
+
+  .bio { margin: 3.5rem 0 0; }
+
+  ul {
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Links are always underlined, so they never depend on color. */
+  a {
+    display: inline-block;
+    min-width: 2.75rem;
+    padding: 0.5rem 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--moss);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  a:hover { text-decoration-thickness: 4px; }
+  a:focus-visible { outline: 3px solid var(--moss); outline-offset: 4px; }
+
+  /* PLACEHOLDER styling: delete these rules once nothing uses class="todo". */
+  .todo {
+    padding: 0.1em 0.4em;
+    border: 1px dashed var(--ink);
+    background: var(--fog);
+  }
+  .logo.todo { padding: 1.25rem 1rem; font-size: 1rem; }
+  p.todo { width: fit-content; padding: 0.4em 0.6em; }
+  li .todo { font-size: 0.875rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- PLACEHOLDER: LOGO
+       Save the SVG as site/logo.svg, then replace the <div> below with:
+       <img class="logo" src="logo.svg" alt="wilson">
+  -->
+  <div class="logo todo">[Logo: logo.svg]</div>
+
+  <h1>Wilson Gardner</h1>
+
+  <!-- PLACEHOLDER: ONE LINE -->
+  <p class="line todo">[One short line about you]</p>
+
+  <!-- PLACEHOLDER: BIO -->
+  <p class="bio todo">[Short bio, two to four sentences. What you do, what you care about, and anything you want a visitor to remember.]</p>
+
+  <!-- PLACEHOLDER: LINKS
+       Replace each href="#" and delete the <span> beside it.
+       Email takes the form href="mailto:name@example.com" -->
+  <ul>
+    <li><a href="#">Email</a> <span class="todo">[address needed]</span></li>
+    <li><a href="#">LinkedIn</a> <span class="todo">[link needed]</span></li>
+    <li><a href="#">X</a> <span class="todo">[link needed]</span></li>
+  </ul>
+
+</main>
+</body>
+</html>
