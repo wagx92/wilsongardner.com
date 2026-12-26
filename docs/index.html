@@ -4,26 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilson Gardner</title>
-<meta name="description" content="Embracing technology as a catalyst for human and organizational progress.">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="I’ve always been curious about how things work, why they work the way they do, and how they might work better.">
+<link rel="icon" href="wg-icon-512.png" type="image/png" sizes="512x512">
+<link rel="icon" href="wg-icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Gaps between things use the brand guide's steps: 8, 16, 24, 32, 48, 80 px. */
+  /* Sizes are in rem so they follow the reader's text-size setting. 1rem is normally 16px. */
+
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("inter-tight-latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+  }
 
   @font-face {
     font-family: Inter;
-    src: url("inter.woff2") format("woff2");
-    font-weight: 100 900;
+    src: url("inter-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
     font-display: swap;
   }
 
   :root {
-    --paper: #ffffff; /* background */
-    --fog:   #e6e8e8; /* not used yet */
-    --moss:  #4f6b5a; /* accent: link underline and focus ring only */
-    --tide:  #2f5d73; /* not used yet */
-    --ink:   #1c1f1d; /* all text */
+    --background: #ffffff;
+    --text: #161615;
+    --gray: #5e5c57;
   }
 
   * { box-sizing: border-box; }
@@ -32,102 +39,110 @@
 
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 1.125rem/1.6 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font: 400 1.0625rem/1.55 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
 
-  main {
-    max-width: 39rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 5rem;
-  }
-
-  .logo {
-    display: block;
-    width: 17rem;
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 2rem;
-  }
-
-  .photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--ink); /* echoes the line in the logo */
-  }
-
-  h1 { margin: 0; }
-
-  .line {
+  h1, h2 {
     margin: 0;
+    font-family: "Inter Tight", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 500;
+  }
+
+  /* Phone, and anything too narrow for two columns. On tablets the column stops at 33rem (528px). */
+  .page {
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: 2rem 2rem 2.75rem;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
     font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.25;
+    line-height: normal;
+    letter-spacing: -0.015em;
+  }
+
+  nav { display: flex; gap: 1.5rem; font-size: 0.875rem; line-height: normal; }
+
+  /* The padding makes each link easier to tap; the margin cancels it so nothing moves. */
+  nav a {
+    padding: 0.75rem;
+    margin: -0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  nav a:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; border-radius: 4px; }
+
+  .photo { display: block; width: 100%; height: auto; }
+
+  h2 {
+    margin: 2rem 0 1.75rem;
+    font-size: 1.6875rem;
+    line-height: 1.18;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  .bio { margin: 1.5rem 0 0; text-wrap: pretty; }
+  p { margin: 0; }
+  p + p, .column + .column { margin-top: 1.12em; }
+  .now { color: var(--gray); }
 
-  ul {
-    margin: 2rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
+  /* Two columns, from 1024px up. */
+  @media (min-width: 64rem) {
+    .page { max-width: 73rem; padding-top: 3rem; padding-bottom: 4rem; }
+    header { margin-bottom: 3rem; }
+    h1 { font-size: 1.6875rem; }
+    nav { font-size: 1rem; }
 
-  /* Links are always underlined, so they never depend on color. */
-  a {
-    display: inline-block;
-    min-width: 2.75rem;
-    padding: 0.5rem 0;
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--moss);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
-  }
-  a:hover { text-decoration-thickness: 4px; }
-  a:focus-visible { outline: 3px solid var(--moss); outline-offset: 4px; }
+    .intro, .text { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    .intro { align-items: center; margin-bottom: 3.5rem; }
+    .photo { grid-area: 1 / 2; }
+    h2 { grid-area: 1 / 1; margin: 0; font-size: 2.75rem; }
 
-  /* Wide screens: logo, photo and text share one column with the same left and right edges.
-     The column narrows on short windows so the one-liner shows without scrolling
-     (714 / 542 is the photo's shape). */
-  @media (min-width: 56rem) {
-    main {
-      --column: clamp(28rem, (100vh - 15.5rem) * 714 / 542, 44rem);
-      width: var(--column);
-      max-width: none;
-      padding: 2rem 0 5rem;
-    }
-    .logo { width: 11rem; margin-bottom: 1.5rem; }
-    .line { font-size: 1.875rem; }
-    .bio { font-size: 1.25rem; }
-    ul { display: flex; gap: 2rem; }
+    .text { font-size: 1.1875rem; }
+    .column + .column { margin-top: 0; }
   }
 </style>
 </head>
 <body>
-<main>
+<div class="page">
 
-  <h1><img class="logo" src="logo.svg" width="2000" height="361" alt="Wilson Gardner"></h1>
+  <header>
+    <h1>Wilson Gardner</h1>
+    <nav aria-label="Profiles">
+      <a href="https://x.com/KentuckyGardner">X</a>
+      <a href="https://www.linkedin.com/in/wilsongardner/">LinkedIn</a>
+    </nav>
+  </header>
 
-  <div class="intro">
-    <img class="photo" src="wilson.jpg" width="714" height="542" alt="Portrait of Wilson Gardner">
-    <div>
-      <p class="line">Embracing technology as a catalyst for human and organizational progress.</p>
-      <p class="bio">I’m Wilson Gardner. I started as a software engineer, moved into product management, and grew interested in the decisions behind the technology we build. Today I lead a strategy and AI team in the Office of the CEO at The Nuclear Company. I still enjoy building things.</p>
+  <main>
+    <div class="intro">
+      <img class="photo" src="wilson-photo.jpg" width="1100" height="1107" alt="Portrait of Wilson Gardner">
+      <h2>I’ve always been curious about how things work, why they work the&nbsp;way they do, and how&nbsp;they might work better.</h2>
     </div>
-  </div>
 
-  <ul>
-    <li><a href="mailto:hello@wilsongardner.com">Email</a></li>
-    <li><a href="https://www.linkedin.com/in/wilsongardner/">LinkedIn</a></li>
-    <li><a href="https://x.com/KentuckyGardner">X</a></li>
-  </ul>
+    <div class="text">
+      <div class="column">
+        <p>I began as a software engineer and moved into product management. What stayed with me was the decision under the work: which problem is worth solving, and what that choice does to the people who have to live with it.</p>
+        <p>I still like building things. I like making a complicated problem clear enough that a team can finish it, and I like the relationships that make that possible.</p>
+      </div>
+      <div class="column">
+        <p>I believe the best applications of technology simplify complex systems, make teams more effective, and expand what people are capable of.</p>
+        <p class="now">I currently lead strategy and innovation in the Office of the CEO at The Nuclear Company.</p>
+      </div>
+    </div>
+  </main>
 
-</main>
+</div>
 </body>
 </html>
